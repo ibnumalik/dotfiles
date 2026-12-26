@@ -19,20 +19,23 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 # Arrow-key driven completion menu
 zstyle ':completion:*' menu select
 
-## fpath: add extra completion/function dirs if they exist
-for _dir in ~/.zsh/completions ~/.zsh/functions ~/.zsh/completion; do
-  [[ -d "$_dir" ]] && fpath+=("$_dir")
+## fpath: prepend extra completion/function dirs if they exist (deduplicated)
+typeset -U fpath
+for _dir in ~/.zsh/completion ~/.zsh/functions ~/.zsh/completions; do
+  [[ -d "$_dir" ]] && fpath=("$_dir" $fpath)
 done
 unset _dir
 
 # https://wiki.archlinux.org/title/zsh#Command_completion
 # should autoload after fpath; use compinit -C when cache is < 24h old
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
-  compinit -i
-else
+_zcomp=(~/.zcompdump(Nmh-24))
+if (( $#_zcomp )); then
   compinit -C
+else
+  compinit -i
 fi
+unset _zcomp
 
 # Auto-load custom functions from ~/.zsh/functions
 if [ -d "$HOME/.zsh/functions" ]; then
@@ -76,11 +79,11 @@ function rename_wezterm_title {
 }
 
 function delete_local_branch {
-  git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D
+  git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -d
 }
 
 function delete_branch_bulk {
-  git branch --no-color | fzf -m | xargs -I {} git branch -D '{}'
+  git branch --no-color | fzf -m | xargs -I {} git branch -d '{}'
 }
 
 ## bat as manpager

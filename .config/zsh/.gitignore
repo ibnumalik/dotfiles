@@ -1,0 +1,2 @@
+# Machine-local overrides and secrets (never commit)
+local.zsh

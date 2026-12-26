@@ -112,7 +112,7 @@ fi
 export DOTNET_ROOT=$HOME/.dotnet
 export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools
 
-export PATH="$STUB_DIR:$PATH"
+[[ -n "$STUB_DIR" ]] && export PATH="$STUB_DIR:$PATH"
 
 ## bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
@@ -219,7 +219,7 @@ kp() {
 [[ -f ~/.config/tabtab/zsh/__tabtab.zsh ]] && . ~/.config/tabtab/zsh/__tabtab.zsh || true
 
 ## Cache tax for claude https://cache-tax.karanbansal.in/
-CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1
+export CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1
 
 ## Insync backup reminder (added 2026-12-04). Shows on login from 2027-01-03 until the folder is deleted.
 if [[ -o interactive && -d ~/insync-removed-2026-12-04 && $(date +%Y%m%d) -ge 20270103 ]]; then
