@@ -34,6 +34,7 @@ if (( $#_zcomp )); then
   compinit -C
 else
   compinit -i
+  touch ~/.zcompdump
 fi
 unset _zcomp
 
