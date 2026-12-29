@@ -11,7 +11,7 @@ Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.lo
 ## 0. Write lock
 
 ```
-WRITE LOCK: UNASSIGNED
+WRITE LOCK: antigravity (P2)
 ```
 
 Structural phases (P2, P4) require the lock. Content phases (P3) may run concurrently
