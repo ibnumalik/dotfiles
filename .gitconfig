@@ -1,7 +1,3 @@
-[user]
-    name = Shaiful Aiman Malik
-    email = ibnumalikmy@gmail.com
-
 [core]
     # Tell Git to convert CRLF to LF on commit but not the other way around by setting core.autocrlf to input.
     autocrlf = input
@@ -71,12 +67,6 @@
     lg = log --no-merges --pretty=format:'%C(auto)%h - %Cgreen(%<(10,trunc)%cr)%Creset %C(bold blue)[%<(7,trunc)%aN]%Creset %s'
     logdetail = log --abbrev-commit --pretty=format:'%C(auto)%h - %s %Cgreen(%cr) %C(bold blue)<%aN>%Creset'
     logsimple = log --no-merges --pretty=format:'%C(auto)%h - %s'
-    # Log my commit
-    recap = log --all --author="ibnumalikmy@gmail.com" --no-merges --pretty=format:'%Cred%h%Creset - %s'
-    today = log --all --author="ibnumalikmy@gmail.com" --no-merges --oneline --since=00:00:00
-    this-week = log --all --author="ibnumalikmy@gmail.com" --no-merges --oneline --since=last-monday --until=\"now\"
-    report = log --all --author="ibnumalikmy@gmail.com" --no-merges --pretty=format:'%h %x09 %cd %x09 %s' --date=short
-    mylog = log --author="ibnumalikmy@gmail.com" --no-merges --pretty=format:'%C(auto)%h - %Cgreen(%<(10,trunc)%cr)%Creset %s'
 
 [merge]
     conflictstyle = diff3

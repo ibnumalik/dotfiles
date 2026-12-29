@@ -98,3 +98,8 @@ export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
 ## zoxide (smarter cd: z / zi)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+## Remind to create ~/.gitconfig.local on a new machine
+if [[ -o interactive && ! -f "$HOME/.gitconfig.local" ]]; then
+  print -P "%F{yellow}Note:%f create ~/.gitconfig.local from ~/.gitconfig.local.example"
+fi

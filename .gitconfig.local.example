@@ -1,0 +1,16 @@
+# Copy to ~/.gitconfig.local (untracked by yadm) and fill in your values.
+[user]
+    name = Your Name
+    email = you@example.com
+
+[alias]
+    # Log my commits
+    recap = log --all --author="you@example.com" --no-merges --pretty=format:'%Cred%h%Creset - %s'
+    today = log --all --author="you@example.com" --no-merges --oneline --since=00:00:00
+    this-week = log --all --author="you@example.com" --no-merges --oneline --since=last-monday --until=\"now\"
+    report = log --all --author="you@example.com" --no-merges --pretty=format:'%h %x09 %cd %x09 %s' --date=short
+    mylog = log --author="you@example.com" --no-merges --pretty=format:'%C(auto)%h - %Cgreen(%<(10,trunc)%cr)%Creset %s'
+
+# Optional: enable difftastic if installed
+# [diff]
+#     external = difft
