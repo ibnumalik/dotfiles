@@ -93,5 +93,8 @@ function delete_branch_bulk {
 export MANROFFOPT='-c'
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
+## mise (replaces asdf)
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+
 ## zoxide (smarter cd: z / zi)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"

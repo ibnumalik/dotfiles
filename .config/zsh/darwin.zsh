@@ -13,9 +13,6 @@ export EDITOR=hx
 ## fzf (homebrew version supports zsh integration)
 (( $+commands[fzf] )) && source <(fzf --zsh)
 
-## asdf
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-
 # Added by Antigravity
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 

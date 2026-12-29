@@ -87,9 +87,6 @@ install_powerline_precmd() {
 
 install_powerline_precmd
 
-## mise (replaces asdf)
-(( $+commands[mise] )) && eval "$(mise activate zsh)"
-
 if (( ! $+commands[vi] && $+commands[vim] )); then
     mkdir -p "$HOME/.local/bin"
     ln -sf "$commands[vim]" "$HOME/.local/bin/vi"
