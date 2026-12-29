@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 22:55 (+0800)
+Last updated: 2026-12-29 23:05 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -160,7 +160,7 @@ Stays common (cross-platform, verified): `.bashrc`, `.bash_aliases`, `.bash_comp
 `.config/bat/config`, `.config/wezterm/wezterm.lua`, `.config/zellij/config.kdl`,
 `.config/alacritty/alacritty.toml`, remaining sublime-text files.
 
-### P3 - Expand scope to all safe config `[~]` IN PROGRESS
+### P3 - Expand scope to all safe config `[x]` (done 2026-12-29 23:05)
 
 Add missing but safe configs. Check each for secrets first (section 6).
 
@@ -170,10 +170,10 @@ Add missing but safe configs. Check each for secrets first (section 6).
 - [x] `.config/htop/htoprc`
 - [x] `.config/broot/conf.hjson`
 - [x] `.config/gh/config.yml` (**not** `hosts.yml` - that holds the token)
-- [ ] `.ssh/config` - split first, see D1
-- [ ] `.config/lazygit/config.yml` (0B empty - skip unless configured)
+- [x] `.ssh/config` - **decision: leave untracked** (38 lines total: only 2 lines are shared `Host *` defaults; 7 personal `Host` entries - splitting adds complexity and `chmod 600` overhead for little payoff; revisit only if shared defaults grow)
+- [x] `.config/lazygit/config.yml` (0B empty - skipped)
 - [x] `.config/lf/lfrc`
-- [ ] `.config/nnn/` (runtime/state subdirs: bookmarks, mounts, plugins, sessions - skipped)
+- [x] `.config/nnn/` (runtime/state subdirs: bookmarks, mounts, plugins, sessions - skipped)
 - [x] `.config/neofetch/config.conf`
 - [x] `.config/tealdeer/config.toml`
 - [x] `qterminal.org/qterminal.ini##os.Linux` (Linux-only alternate; removed default `BookmarksFile` user path)
@@ -183,7 +183,7 @@ Add missing but safe configs. Check each for secrets first (section 6).
 **Why:** a config you sync but do not use, or use but do not sync, both fail on a new
 machine - the first is noise, the second is a surprise. Track what this box actually reads.
 
-### P4 - Clean execution `[ ]` (needs write lock)
+### P4 - Clean execution `[ ]` NEXT (needs write lock)
 
 - [ ] Fix `status.showUntrackedFiles = no` -> `normal`, with a `.gitignore` covering
       `$HOME` noise so the fix does not flood every `yadm status`
@@ -232,9 +232,7 @@ Use only while unlocked. If your path is not listed, claim it here first.
 
 ## 5. Open questions
 
-- [ ] `.ssh/config` split shape: tracked `config` + untracked `config.local` via `Include`,
-      or keep the whole thing untracked? (D1 says split; exact mechanism not fixed.)
-      Note: the current file exposes private IPs and a personal domain.
+- [x] `.ssh/config` split shape: decided **leave whole file untracked** (38 lines, only 2 shared `Host *` lines; splitting adds overhead for minimal benefit and risks leaking private hosts/IPs).
 - [x] Is `~/.gitconfig.local` (`include.path` target) worth documenting as a tracked
       `example` file so a fresh machine gets a template instead of nothing?
       -> Done in `a54ba85` (`.gitconfig.local.example` + reminder in `common.zsh`).
@@ -298,6 +296,9 @@ done
 | 2026-12-29 22:53 | antigravity | `ae49642` | P3 Batch A: track helix, mise, gh, tealdeer configs |
 | 2026-12-29 22:53 | antigravity | `fd1a043` | P3 Batch A: track btop, htop, lf configs |
 | 2026-12-29 22:53 | antigravity | `bbe44cc` | P3 Batch A: track 4 safe helper scripts in `Scripts/` |
+| 2026-12-29 22:53 | antigravity | `e13fddf` | record P3 Batch A progress in `PLAN.md` |
+| 2026-12-29 22:55 | antigravity | `1244dd7` | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
+| 2026-12-29 23:05 | antigravity | (this commit) | mark P3 done; document `.ssh/config` untracked decision |
 | 2026-12-29 22:53 | antigravity | `e13fddf` | record P3 Batch A progress in `PLAN.md` |
 | 2026-12-29 22:55 | antigravity | `1244dd7` | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
 | 2026-12-29 23:01 | pi | (this commit) | plan: amend section 4 ownership, P4 bootstrap `chmod 600`, record P2 verification |
