@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 22:53 (+0800)
+Last updated: 2026-12-29 22:55 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -155,15 +155,15 @@ Add missing but safe configs. Check each for secrets first (section 6).
 - [x] `.config/mise/config.toml`
 - [x] `.config/btop/btop.conf`
 - [x] `.config/htop/htoprc`
-- [ ] `.config/broot/conf.hjson`
+- [x] `.config/broot/conf.hjson`
 - [x] `.config/gh/config.yml` (**not** `hosts.yml` - that holds the token)
 - [ ] `.ssh/config` - split first, see D1
 - [ ] `.config/lazygit/config.yml` (0B empty - skip unless configured)
 - [x] `.config/lf/lfrc`
-- [ ] `.config/nnn/`
-- [ ] `.config/neofetch/config.conf`
+- [ ] `.config/nnn/` (runtime/state subdirs: bookmarks, mounts, plugins, sessions - skipped)
+- [x] `.config/neofetch/config.conf`
 - [x] `.config/tealdeer/config.toml`
-- [ ] `qterminal.org` config (installed terminal, currently untracked)
+- [x] `qterminal.org/qterminal.ini##os.Linux` (Linux-only alternate; removed default `BookmarksFile` user path)
 - [x] `~/Scripts`: `24-bit-color.sh`, `colors.sh`, `find-docker-hostname.sh`,
       `list-docker-subnet.sh` (D4)
 
@@ -280,3 +280,5 @@ done
 | 2026-12-29 22:53 | antigravity | `ae49642` | P3 Batch A: track helix, mise, gh, tealdeer configs |
 | 2026-12-29 22:53 | antigravity | `fd1a043` | P3 Batch A: track btop, htop, lf configs |
 | 2026-12-29 22:53 | antigravity | `bbe44cc` | P3 Batch A: track 4 safe helper scripts in `Scripts/` |
+| 2026-12-29 22:53 | antigravity | `e13fddf` | record P3 Batch A progress in `PLAN.md` |
+| 2026-12-29 22:55 | antigravity | (this commit) | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
