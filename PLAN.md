@@ -142,6 +142,19 @@ Steps:
 - [x] Do **not** move `.zshrc` / `.config/zsh/*` here - see decision D3
 - [x] Commit + push, record the file list in the log below
 
+Verified by `pi` 2026-12-29 22:50 (second-agent check, same discipline as P1):
+
+| check | result |
+|---|---|
+| 9 alternates committed | `##os.Linux` x9 |
+| live paths are symlinks | 9/9 resolve, zero broken targets |
+| content preserved | byte-identical to `a3640e1` |
+| `yadm alt` re-run | idempotent, zero churn |
+| stray symlinks in other tracked paths | none |
+| `##default` variants | none - on Darwin these paths are absent, not wrong |
+
+The last row is the point of the phase: fail by absence, never by wrong content.
+
 Stays common (cross-platform, verified): `.bashrc`, `.bash_aliases`, `.bash_completion`,
 `.tmux.conf`, `.tmux/*`, `.vimrc`, `.zshrc`, `.config/zsh/*`, `.gitconfig`,
 `.config/bat/config`, `.config/wezterm/wezterm.lua`, `.config/zellij/config.kdl`,
@@ -178,8 +191,12 @@ machine - the first is noise, the second is a surprise. Track what this box actu
       caches (`.cache/`), `node_modules/`, archive dirs
 - [ ] Add `.config/yadm/bootstrap`: post-clone setup (packages, `yadm alt`,
       `chmod 600` on local secret files, `.zshrc` symlink sanity)
-- [ ] Rewrite `README.MD`: purpose, clone procedure (`yadm clone` over SSH), the
-      `##os.*` convention, the `local.*` convention, bootstrap usage
+- [ ] bootstrap must `chmod 600` on **both** `~/.config/zsh/local.zsh` and
+      `~/.gitconfig.local`. Found at `644` on this box (2026-12-29). Fix it in bootstrap,
+      not by hand, so a fresh machine is correct on first clone instead of after a warning
+- [ ] `README.MD` is owned by `antigravity` (section 4). Structural agent supplies as a
+      patch request only what P2 makes possible: the `##os.*` convention, the `local.*`
+      convention, and the `yadm clone`-over-SSH procedure. No rewrite.
       *(partially updated in `c7150be`; still needs `##os.*` + bootstrap)*
 - [ ] Add `.config/zsh/.gitignore` entry for `local.zsh` (verify already covered)
 
@@ -206,8 +223,9 @@ Use only while unlocked. If your path is not listed, claim it here first.
 | area | owner | notes |
 |---|---|---|
 | `.config/zsh/**`, `.zshrc` | shared - **serialize** | other agent actively editing (zoxide/mise/starship/fzf) |
-| `.config/yadm/**`, `PLAN.md`, `README.MD`, `.gitignore` | structural agent | |
-| OS-alternate renames (P2) | structural agent, under lock | |
+| `.config/yadm/**`, `PLAN.md`, `.gitignore` | structural agent (`pi`) | |
+| `README.MD` | `antigravity` | reassigned after `c7150be`; they own the prose. Structural agent requests convention sections as a patch, does not rewrite |
+| OS-alternate renames (P2) | structural agent (`pi`), under lock | |
 | Everything else | unclaimed | claim before edit |
 
 ---
@@ -281,4 +299,5 @@ done
 | 2026-12-29 22:53 | antigravity | `fd1a043` | P3 Batch A: track btop, htop, lf configs |
 | 2026-12-29 22:53 | antigravity | `bbe44cc` | P3 Batch A: track 4 safe helper scripts in `Scripts/` |
 | 2026-12-29 22:53 | antigravity | `e13fddf` | record P3 Batch A progress in `PLAN.md` |
-| 2026-12-29 22:55 | antigravity | (this commit) | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
+| 2026-12-29 22:55 | antigravity | `1244dd7` | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
+| 2026-12-29 23:01 | pi | (this commit) | plan: amend section 4 ownership, P4 bootstrap `chmod 600`, record P2 verification |
