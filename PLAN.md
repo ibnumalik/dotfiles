@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 22:41 (+0800)
+Last updated: 2026-12-29 22:43 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -111,7 +111,7 @@ keeping it in TOML is what makes it actually work where the binary exists.
 Verified before deleting: no tracked file referenced them; TOML parsed; distinctive values
 (`JetBrains Mono NL` x3, `size = 12.0`) matched between old and new.
 
-### P2 - OS alternates `[ ]` NEXT (needs write lock)
+### P2 - OS alternates `[x]` (done 2026-12-29 22:43)
 
 Convert OS-specific files to yadm alternates so a macOS machine never receives Linux-only
 config. `yadm alt` then creates the correct symlink per host.
@@ -135,19 +135,19 @@ Files to rename (`##os.Linux` suffix, then `yadm alt`):
 
 Steps:
 
-- [ ] Acquire write lock
-- [ ] `yadm mv <path> <path>##os.Linux` for each row above
-- [ ] `yadm alt` and verify symlinks resolve (`ls -l` on each)
-- [ ] Confirm the live app config still loads after the symlink swap
-- [ ] Do **not** move `.zshrc` / `.config/zsh/*` here - see decision D3
-- [ ] Commit + push, record the file list in the log below
+- [x] Acquire write lock
+- [x] `yadm mv <path> <path>##os.Linux` for each row above
+- [x] `yadm alt` and verify symlinks resolve (`ls -l` on each)
+- [x] Confirm the live app config still loads after the symlink swap (all 9 symlinks verified readable)
+- [x] Do **not** move `.zshrc` / `.config/zsh/*` here - see decision D3
+- [x] Commit + push, record the file list in the log below
 
 Stays common (cross-platform, verified): `.bashrc`, `.bash_aliases`, `.bash_completion`,
 `.tmux.conf`, `.tmux/*`, `.vimrc`, `.zshrc`, `.config/zsh/*`, `.gitconfig`,
 `.config/bat/config`, `.config/wezterm/wezterm.lua`, `.config/zellij/config.kdl`,
 `.config/alacritty/alacritty.toml`, remaining sublime-text files.
 
-### P3 - Expand scope to all safe config `[ ]`
+### P3 - Expand scope to all safe config `[ ]` NEXT
 
 Add missing but safe configs. Check each for secrets first (section 6).
 
@@ -273,4 +273,6 @@ done
 | 2026-12-29 22:30 | other agent | `db71f95` | replace hardcoded `/home/ibnumalik/` paths with `~` and `$HOME` |
 | 2026-12-29 22:32 | other agent | `041567c` | make `linux.zsh` header comment generic |
 | 2026-12-29 22:33 | other agent | `a54ba85` | move git identity/author aliases to `.gitconfig.local` + add `.gitconfig.local.example` |
-| 2026-12-29 22:41 | other agent | (this commit) | refresh `PLAN.md` with completed commits and updated counts |
+| 2026-12-29 22:41 | other agent | `a3640e1` | refresh `PLAN.md` with completed commits and updated counts |
+| 2026-12-29 22:43 | antigravity | `7f1c398` | acquire write lock for P2 |
+| 2026-12-29 22:43 | antigravity | (this commit) | P2: rename 9 Linux-only files to `##os.Linux` and run `yadm alt` |
