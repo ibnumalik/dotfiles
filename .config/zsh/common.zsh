@@ -76,11 +76,13 @@ fns() {
 }
 
 function rename_wezterm_title {
-  echo "\x1b]1337;SetUserVar=panetitle=$(echo -n $1 | base64)\x07"
+  printf '\x1b]1337;SetUserVar=panetitle=%s\x07' "$(printf '%s' "$1" | base64 | tr -d '\n')"
 }
 
 function delete_local_branch {
-  git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -d
+  local -a branches
+  branches=(${(f)"$(git branch -vv | awk '/: gone]/{print $1}')"})
+  (( ${#branches} )) && git branch -d -- "${branches[@]}"
 }
 
 function delete_branch_bulk {
