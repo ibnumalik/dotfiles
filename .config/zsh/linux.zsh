@@ -1,4 +1,4 @@
-# linux.zsh — Linux-specific config (optiplex7040 homelab, Arch)
+# linux.zsh — Linux-specific config
 
 ## Go
 export GOPATH=$HOME/.local/share/go
