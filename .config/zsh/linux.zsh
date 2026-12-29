@@ -90,9 +90,9 @@ install_powerline_precmd
 ## mise (replaces asdf)
 (( $+commands[mise] )) && eval "$(mise activate zsh)"
 
-if ! type vi > /dev/null; then
-    echo "vi not exist"
-    ln -s /usr/bin/vim $HOME/.local/bin/vi
+if (( ! $+commands[vi] && $+commands[vim] )); then
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$commands[vim]" "$HOME/.local/bin/vi"
 fi
 
 export PAGER="bat"
@@ -140,12 +140,7 @@ kp() {
 
     # 1. Ask for password once
     echo -n "Master Password: "
-    # Zsh/Bash compatible silent read
-    if [ -n "$ZSH_VERSION" ]; then
-        read -s KPPASS
-    else
-        read -s KPPASS
-    fi
+    read -s KPPASS
     echo ""
     echo -e "${C_CYAN}🔓 Unlocking database...${C_RESET}"
 
