@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 22:43 (+0800)
+Last updated: 2026-12-29 22:53 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -147,24 +147,24 @@ Stays common (cross-platform, verified): `.bashrc`, `.bash_aliases`, `.bash_comp
 `.config/bat/config`, `.config/wezterm/wezterm.lua`, `.config/zellij/config.kdl`,
 `.config/alacritty/alacritty.toml`, remaining sublime-text files.
 
-### P3 - Expand scope to all safe config `[ ]` NEXT
+### P3 - Expand scope to all safe config `[~]` IN PROGRESS
 
 Add missing but safe configs. Check each for secrets first (section 6).
 
-- [ ] `.config/helix/config.toml`
-- [ ] `.config/mise/config.toml`
-- [ ] `.config/btop/btop.conf`
-- [ ] `.config/htop/htoprc`
+- [x] `.config/helix/config.toml`
+- [x] `.config/mise/config.toml`
+- [x] `.config/btop/btop.conf`
+- [x] `.config/htop/htoprc`
 - [ ] `.config/broot/conf.hjson`
-- [ ] `.config/gh/config.yml` (**not** `hosts.yml` - that holds the token)
+- [x] `.config/gh/config.yml` (**not** `hosts.yml` - that holds the token)
 - [ ] `.ssh/config` - split first, see D1
-- [ ] `.config/lazygit/config.yml`
-- [ ] `.config/lf/lfrc`
+- [ ] `.config/lazygit/config.yml` (0B empty - skip unless configured)
+- [x] `.config/lf/lfrc`
 - [ ] `.config/nnn/`
 - [ ] `.config/neofetch/config.conf`
-- [ ] `.config/tealdeer/config.toml`
+- [x] `.config/tealdeer/config.toml`
 - [ ] `qterminal.org` config (installed terminal, currently untracked)
-- [ ] `~/Scripts`: `24-bit-color.sh`, `colors.sh`, `find-docker-hostname.sh`,
+- [x] `~/Scripts`: `24-bit-color.sh`, `colors.sh`, `find-docker-hostname.sh`,
       `list-docker-subnet.sh` (D4)
 
 **Why:** a config you sync but do not use, or use but do not sync, both fail on a new
@@ -275,4 +275,8 @@ done
 | 2026-12-29 22:33 | other agent | `a54ba85` | move git identity/author aliases to `.gitconfig.local` + add `.gitconfig.local.example` |
 | 2026-12-29 22:41 | other agent | `a3640e1` | refresh `PLAN.md` with completed commits and updated counts |
 | 2026-12-29 22:43 | antigravity | `7f1c398` | acquire write lock for P2 |
-| 2026-12-29 22:43 | antigravity | (this commit) | P2: rename 9 Linux-only files to `##os.Linux` and run `yadm alt` |
+| 2026-12-29 22:43 | antigravity | `aee8646` | P2: rename 9 Linux-only files to `##os.Linux` and run `yadm alt` |
+| 2026-12-29 22:44 | antigravity | `4ad3ce8` | release write lock after P2 |
+| 2026-12-29 22:53 | antigravity | `ae49642` | P3 Batch A: track helix, mise, gh, tealdeer configs |
+| 2026-12-29 22:53 | antigravity | `fd1a043` | P3 Batch A: track btop, htop, lf configs |
+| 2026-12-29 22:53 | antigravity | `bbe44cc` | P3 Batch A: track 4 safe helper scripts in `Scripts/` |
