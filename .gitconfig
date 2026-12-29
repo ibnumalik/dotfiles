@@ -42,10 +42,10 @@
     #templatedir = '~/.git-templates'
 
 [commit]
-    template = ~/scripts/.git-commit-template
+    template = ~/Scripts/.git-commit-template
 
 [mailmap]
-    file = ~/scripts/.mailmap
+    file = ~/Scripts/.mailmap
     changed = yellow
 
 [alias]
@@ -87,10 +87,12 @@
     ff = only
     rebase = false
 [push]
-	default = current
-	autoSetupRemote = true
+    default = current
+    autoSetupRemote = true
 [http]
-	postBuffer = 524288000
+    postBuffer = 524288000
 [rerere]
-	enabled = true
-	autoupdate = true
+    enabled = true
+    autoupdate = true
+[include]
+    path = ~/.gitconfig.local
