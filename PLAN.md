@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 21:56 (+0800)
+Last updated: 2026-12-29 22:41 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -37,7 +37,7 @@ costs one commit and removes the entire class of problem.
 | yadm | 3.5.0, `yadm.managed = true`, `worktree = /home/ibnumalik` |
 | remote | `git@github.com:ibnumalik/dotfiles.git` (switched from HTTPS) |
 | branch | `master` (plus stale `origin/macos` on the remote) |
-| tracked files | 33 |
+| tracked files | 37 |
 | OS | EndeavourOS / Arch, `ID=endeavouros`, default shell `/usr/bin/zsh` |
 | terminals installed | `wezterm`, `qterminal`, `xterm` (**alacritty not installed**) |
 | second clone | `~/dev/github.com/ibnumalik/dotfiles` - archived + deleted |
@@ -180,6 +180,7 @@ machine - the first is noise, the second is a surprise. Track what this box actu
       `chmod 600` on local secret files, `.zshrc` symlink sanity)
 - [ ] Rewrite `README.MD`: purpose, clone procedure (`yadm clone` over SSH), the
       `##os.*` convention, the `local.*` convention, bootstrap usage
+      *(partially updated in `c7150be`; still needs `##os.*` + bootstrap)*
 - [ ] Add `.config/zsh/.gitignore` entry for `local.zsh` (verify already covered)
 
 **Why:** `showUntrackedFiles = no` is the root cause of every drift found in the audit.
@@ -188,7 +189,7 @@ fix is not "turn it on and drown" - it is "turn it on and teach git what noise i
 
 ### P5 - Organisation `[ ]`
 
-- [ ] Split `.config/zsh/linux.zsh` (227 lines) into modules: aliases / tools / docker / kube
+- [ ] Split `.config/zsh/linux.zsh` (136 lines after archiving `kp()`) into modules if it grows again: aliases / tools / docker / kube
 - [ ] Fold this file's conventions into `README.MD`, then delete `PLAN.md`
 - [ ] Decide fate of `origin/macos` branch on the remote (delete after P2 lands)
 - [ ] Decide fate of unused-but-tracked configs (alacritty kept per D5; revisit later)
@@ -216,8 +217,9 @@ Use only while unlocked. If your path is not listed, claim it here first.
 - [ ] `.ssh/config` split shape: tracked `config` + untracked `config.local` via `Include`,
       or keep the whole thing untracked? (D1 says split; exact mechanism not fixed.)
       Note: the current file exposes private IPs and a personal domain.
-- [ ] Is `~/.gitconfig.local` (`include.path` target) worth documenting as a tracked
+- [x] Is `~/.gitconfig.local` (`include.path` target) worth documenting as a tracked
       `example` file so a fresh machine gets a template instead of nothing?
+      -> Done in `a54ba85` (`.gitconfig.local.example` + reminder in `common.zsh`).
 - [ ] `git-commit-template` and `.mailmap` are referenced by `.gitconfig` but are both
       0 bytes and untracked - delete the references, or track real content?
 - [ ] Do we want `yadm encrypt` for the few machine-local secrets, or keep them purely
@@ -261,4 +263,14 @@ done
 | 2026-12-29 21:39 | pi | `31f8efb` | zellij yaml -> kdl |
 | 2026-12-29 21:40 | other agent | `f1327f9` | **revert** `b504ee4` (Xft.dpi) |
 | 2026-12-29 21:55 | other agent | `16e7d26` | guard zoxide/mise/starship/fzf init |
-| 2026-12-29 21:56 | pi | (this commit) | add `PLAN.md` |
+| 2026-12-29 21:56 | pi | `4d3b03c` | add `PLAN.md` |
+| 2026-12-29 21:58 | other agent | `7e20d45` | fix `rename_wezterm_title` and `delete_local_branch` portability |
+| 2026-12-29 21:59 | other agent | `ba0addc` | guard `vi` symlink creation and simplify `kp` password read |
+| 2026-12-29 22:01 | other agent | `d338b26` | standardize on `mise` in `common.zsh` and drop `asdf` |
+| 2026-12-29 22:02 | other agent | `0016c7b` | add `mattn/emmet-vim` plugin for Tab mapping |
+| 2026-12-29 22:05 | other agent | `c7150be` | update `README.MD` (zsh layout, `mise`, `gitconfig.local`, tmux) |
+| 2026-12-29 22:29 | other agent | `eacd093` | archive `kp()` to `.config/zsh/archive/kp.zsh` with `KP_DB_PATH` |
+| 2026-12-29 22:30 | other agent | `db71f95` | replace hardcoded `/home/ibnumalik/` paths with `~` and `$HOME` |
+| 2026-12-29 22:32 | other agent | `041567c` | make `linux.zsh` header comment generic |
+| 2026-12-29 22:33 | other agent | `a54ba85` | move git identity/author aliases to `.gitconfig.local` + add `.gitconfig.local.example` |
+| 2026-12-29 22:41 | other agent | (this commit) | refresh `PLAN.md` with completed commits and updated counts |
