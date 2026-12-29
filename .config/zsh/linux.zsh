@@ -88,7 +88,7 @@ install_powerline_precmd() {
 install_powerline_precmd
 
 ## mise (replaces asdf)
-eval "$(mise activate zsh)"
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
 
 if ! type vi > /dev/null; then
     echo "vi not exist"

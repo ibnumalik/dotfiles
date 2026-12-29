@@ -8,10 +8,10 @@ path+=($GOPATH/bin)
 export EDITOR=hx
 
 ## Prompt
-eval "$(starship init zsh)"
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 ## fzf (homebrew version supports zsh integration)
-source <(fzf --zsh)
+(( $+commands[fzf] )) && source <(fzf --zsh)
 
 ## asdf
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
