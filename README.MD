@@ -14,6 +14,26 @@ Clone the repo using ssh url.
 yadm clone git@github.com:ibnumalik/dotfiles.git
 ```
 
+### Post-clone bootstrap
+
+After cloning on a new machine, run:
+
+```bash
+yadm bootstrap
+```
+
+This runs `yadm alt`, sets `chmod 600` on local secret files (`~/.config/zsh/local.zsh` and `~/.gitconfig.local`), checks `~/.zshrc`, and prints optional next steps (`:PlugInstall`, tmux plugins, `mise install`).
+
+### OS alternates (`##os.*`)
+
+Platform-specific files live on the same `master` branch using `yadm` alternate suffixes (e.g. `.Xresources##os.Linux`, `qterminal.ini##os.Linux`). Running `yadm alt` symlinks the matching files on Linux and skips them on macOS.
+
+### Machine-local files (`local.*`)
+
+Private or machine-specific values stay untracked with `chmod 600`:
+- `~/.config/zsh/local.zsh` — machine-only shell overrides and secrets
+- `~/.gitconfig.local` — git identity, author aliases, and host-specific settings (copy from `~/.gitconfig.local.example`)
+
 ## Fonts
 
 This are the fonts used by our apps.

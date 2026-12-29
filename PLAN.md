@@ -3,7 +3,7 @@
 > Coordination document for **all** agents and humans touching this repo.
 > Read this **before** your first commit. Update it **as part of** your commit.
 
-Last updated: 2026-12-29 23:05 (+0800)
+Last updated: 2026-12-29 23:09 (+0800)
 Repo: `ibnumalik/dotfiles` (managed by `yadm`, worktree = `$HOME`, repo = `~/.local/share/yadm/repo.git`)
 
 ---
@@ -183,22 +183,17 @@ Add missing but safe configs. Check each for secrets first (section 6).
 **Why:** a config you sync but do not use, or use but do not sync, both fail on a new
 machine - the first is noise, the second is a surprise. Track what this box actually reads.
 
-### P4 - Clean execution `[ ]` NEXT (needs write lock)
+### P4 - Clean execution `[x]` (done 2026-12-29 23:09)
 
-- [ ] Fix `status.showUntrackedFiles = no` -> `normal`, with a `.gitignore` covering
-      `$HOME` noise so the fix does not flood every `yadm status`
-- [ ] Add `.gitignore`: `.ServiceHub/`, `.EasyOCR/model/`, `App/*/data/`, `App/*/*/data/`,
-      caches (`.cache/`), `node_modules/`, archive dirs
-- [ ] Add `.config/yadm/bootstrap`: post-clone setup (packages, `yadm alt`,
-      `chmod 600` on local secret files, `.zshrc` symlink sanity)
-- [ ] bootstrap must `chmod 600` on **both** `~/.config/zsh/local.zsh` and
-      `~/.gitconfig.local`. Found at `644` on this box (2026-12-29). Fix it in bootstrap,
-      not by hand, so a fresh machine is correct on first clone instead of after a warning
-- [ ] `README.MD` is owned by `antigravity` (section 4). Structural agent supplies as a
-      patch request only what P2 makes possible: the `##os.*` convention, the `local.*`
-      convention, and the `yadm clone`-over-SSH procedure. No rewrite.
-      *(partially updated in `c7150be`; still needs `##os.*` + bootstrap)*
-- [ ] Add `.config/zsh/.gitignore` entry for `local.zsh` (verify already covered)
+- [x] Fix `status.showUntrackedFiles = no` -> `normal` (via `yadm gitconfig`), with a
+      `.gitignore` covering `$HOME` noise and sensitive dirs
+- [x] Add `.gitignore`: `.ServiceHub/`, `.EasyOCR/model/`, `App/*/data/`, `App/*/*/data/`,
+      caches (`.cache/`), `node_modules/`, archive dirs, AI agent state dirs, and noisy/sensitive `.config/*` dirs
+- [x] Add `.config/yadm/bootstrap`: post-clone setup (`yadm alt`, `chmod 600` on local secret files, `.zshrc` sanity check)
+- [x] bootstrap `chmod 600` on **both** `~/.config/zsh/local.zsh` and `~/.gitconfig.local`
+      (verified `-rw-------` on both)
+- [x] Update `README.MD` with `##os.*` convention, `local.*` convention, and `yadm bootstrap` usage
+- [x] Verify `.config/zsh/.gitignore` already covers `local.zsh` (confirmed: `local.zsh` is listed)
 
 **Why:** `showUntrackedFiles = no` is the root cause of every drift found in the audit.
 It makes new configs invisible, so nobody notices something was never tracked. The correct
@@ -301,4 +296,7 @@ done
 | 2026-12-29 23:05 | antigravity | (this commit) | mark P3 done; document `.ssh/config` untracked decision |
 | 2026-12-29 22:53 | antigravity | `e13fddf` | record P3 Batch A progress in `PLAN.md` |
 | 2026-12-29 22:55 | antigravity | `1244dd7` | P3 Batch B: track broot, neofetch, and `qterminal.ini##os.Linux` |
-| 2026-12-29 23:01 | pi | (this commit) | plan: amend section 4 ownership, P4 bootstrap `chmod 600`, record P2 verification |
+| 2026-12-29 23:01 | pi | `d7d0301` | plan: amend section 4 ownership, P4 bootstrap `chmod 600`, record P2 verification |
+| 2026-12-29 23:05 | antigravity | `4db9691` | mark P3 done; document `.ssh/config` untracked decision |
+| 2026-12-29 23:08 | antigravity | `39983e3` | acquire write lock for P4 |
+| 2026-12-29 23:09 | antigravity | (this commit) | P4: add `.gitignore`, `.config/yadm/bootstrap`, enable `showUntrackedFiles`, update `README.MD` |

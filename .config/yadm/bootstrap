@@ -1,0 +1,33 @@
+#!/bin/sh
+# yadm bootstrap — post-clone setup for macOS and Linux
+set -eu
+
+echo "==> Running yadm alt (creating OS-specific symlinks)..."
+yadm alt
+
+echo "==> Enforcing chmod 600 on local secret files..."
+for f in "$HOME/.config/zsh/local.zsh" "$HOME/.gitconfig.local"; do
+  if [ -f "$f" ]; then
+    chmod 600 "$f"
+    echo "    chmod 600 $f"
+  else
+    echo "    NOTE: $f does not exist yet"
+  fi
+done
+
+if [ ! -f "$HOME/.gitconfig.local" ] && [ -f "$HOME/.gitconfig.local.example" ]; then
+  echo "    Hint: cp ~/.gitconfig.local.example ~/.gitconfig.local"
+fi
+
+echo "==> Checking ~/.zshrc sanity..."
+if [ -r "$HOME/.zshrc" ]; then
+  echo "    ~/.zshrc OK"
+else
+  echo "    WARNING: ~/.zshrc is missing or unreadable" >&2
+fi
+
+echo "==> Bootstrap complete."
+echo "    Optional next steps:"
+echo "      - Vim plugins:  run :PlugInstall inside vim"
+echo "      - tmux plugins: press prefix + I inside tmux"
+echo "      - Runtimes:     run mise install (if configured)"
