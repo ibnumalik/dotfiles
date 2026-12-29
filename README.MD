@@ -24,11 +24,18 @@ This are the fonts used by our apps.
 
 ## ZSH
 
-TODO
--[] how to setup autocompletion. 
--[] how to manage PATH. 
--[] what is needed to install so our alias and binding works when using zsh. 
--[] should we use oh-my-zsh
+`~/.zshrc` is a thin entrypoint that loads configs from `~/.config/zsh/` in order:
+
+- `common.zsh` — shared settings, completion cache, aliases, helper functions, `mise`, and `zoxide`
+- `darwin.zsh` — macOS-specific config (`starship`, Homebrew `fzf`, Antigravity paths)
+- `linux.zsh` — Linux-specific config (`fzf`, `trash-cli` `rm` wrapper, `powerline-go`, `kp`, etc.)
+- `local.zsh` — machine-only overrides and secrets (untracked, keep `chmod 600`)
+
+Tool initializers (`zoxide`, `mise`, `starship`, `fzf`) are guarded so opening a shell on a fresh machine won't print errors if a tool isn't installed yet.
+
+### Runtime versions
+
+Standardized on [`mise`](https://mise.jdx.dev/) across macOS and Linux (replacing `asdf`).
 
 ## rofi
 
@@ -96,7 +103,13 @@ The shortcut that is defined in the config files. If the list is growing, maybe 
    - previous window: `prefix` then, <kbd>ctrl</kbd> + <kbd>p</kbd>
    - next window: `prefix` then, <kbd>ctrl</kbd> + <kbd>n</kbd>
 
-4. Config
+4. Clipboard (OSC 52)
+   - Uses `~/.tmux/osc52-yank.sh` (and `osc52-yank-nl.sh` to strip newlines) with portable `base64 | tr -d '\n'` so yanking works over SSH on both macOS and Linux.
+
+5. Swap windows
+   - `Ctrl` + `Shift` + `Left` / `Right`
+
+6. Config
    - reload config file: `prefix` then, <kbd>r</kbd>
    - edit config file at right side: `prefix` then, <kbd>M</kbd>
 
@@ -112,9 +125,9 @@ Vim is a highly configurable text editor built to make creating and changing any
 
 vim plug is vim plugin manager. It is used to install vim plugins. Vim plug replace vim vundle used previously.
 
-#### Installing vim-plug:
+#### Installing plugins:
 
-Vim plug will be automatically installed based on the script in the `.vimrc`.
+`vim-plug` is automatically installed by `.vimrc`. Run `:PlugInstall` in Vim on a new machine (or after adding a plugin like `emmet-vim`).
 
 ## git
 
@@ -124,7 +137,15 @@ This app need to present to give enjoyable working experience.
 
 ### commit
 
-When commiting, git will use ~/scripts/.git-commit-template
+When committing, git uses `~/Scripts/.git-commit-template` (and mailmap at `~/Scripts/.mailmap`).
+
+### machine-local overrides
+
+`~/.gitconfig` includes `~/.gitconfig.local` (untracked by `yadm`). Put machine-specific settings there — for example `[diff] external = difft` or host-specific credential helpers.
+
+## bat
+
+Configured in `~/.config/bat/config` with separate dark (`Nord`) and light (`GitHub`) themes.
 
 ## keyboard
 
@@ -145,8 +166,3 @@ Start greenclip
 
 **swap ctrl and caps**
 Use Gnome Tweaks to swaps the keys. Under Keyboard&Mouse > Additional Layout Options > Ctrl position > Swap Ctrl and Caps Lock
-
-## General recommendations
-
-1. Use zsh and oh-my-zsh for easy theming and autocomplete.
-2. Install autocomplete for `npm`.
