@@ -188,7 +188,7 @@ backup-*.log
 .config/sublime-text/Index/
 .config/sublime-text/Local/
 .config/sublime-text/Installed Packages/
-.config/sublime-text/Packages/
+.config/sublime-text/Packages/*
 !.config/sublime-text/Packages/User/
 .config/sublime-text/Packages/User/Package Control.last-run
 .config/sublime-text/Packages/User/Package Control.cache/
