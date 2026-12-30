@@ -36,7 +36,10 @@ Plug 'arcticicestudio/nord-vim'
 Plug 'https://github.com/junegunn/vim-github-dashboard.git',
 
 " Multiple Plug commands can be written in a single line using | separators
-Plug 'SirVer/ultisnips' | Plug 'honza/vim-snippets'
+" UltiSnips requires Python 3 (macOS system vim is built with -python3)
+if has('python3')
+  Plug 'SirVer/ultisnips' | Plug 'honza/vim-snippets'
+endif
 
 " On-demand loading
 Plug 'scrooloose/nerdtree', { 'on':  'NERDTreeToggle' }
