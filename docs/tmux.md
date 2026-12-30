@@ -25,11 +25,16 @@ Default prefix is remapped from `Ctrl+b` to **`Ctrl+a`**.
 
 | Action | Keys |
 |---|---|
-| Split horizontally | `prefix` `|` |
+| Split horizontally | `prefix` `\|` |
 | Split vertically | `prefix` `-` |
+| Navigate panes | `Alt/Option` + Arrow keys |
+| Resize panes (repeatable) | `prefix` `H` / `J` / `K` / `L` |
+| Zoom pane toggle | `Alt/Option` + `z` |
+| Swap pane | `prefix` `o` / `O` |
 | Previous / next window | `prefix` `Ctrl+p` / `Ctrl+n` (also `p` / `n`) |
 | Swap window left / right | `Ctrl+Shift+Left` / `Right` |
 | Join / send pane | `prefix` `j` / `s` |
+| New / last session | `prefix` `S` / `Ctrl+s` |
 | Reload config | `prefix` `r` |
 | Edit config in split | `prefix` `M` |
 
