@@ -1,0 +1,66 @@
+#!/bin/sh
+
+userresources=$HOME/.Xresources
+usermodmap=$HOME/.Xmodmap
+sysresources=/etc/X11/xinit/.Xresources
+sysmodmap=/etc/X11/xinit/.Xmodmap
+
+# merge in defaults and keymaps
+
+if [ -f $sysresources ]; then
+
+    xrdb -merge $sysresources
+
+fi
+
+if [ -f $sysmodmap ]; then
+    xmodmap $sysmodmap
+fi
+
+if [ -f "$userresources" ]; then
+
+    xrdb -merge "$userresources"
+
+fi
+
+if [ -f "$usermodmap" ]; then
+    xmodmap "$usermodmap"
+fi
+
+# start some nice programs
+
+if [ -d /etc/X11/xinit/xinitrc.d ]; then
+    for f in /etc/X11/xinit/xinitrc.d/?*.sh; do
+        [ -x "$f" ] && . "$f"
+    done
+    unset f
+fi
+
+setxkbmap -option ctrl:nocaps
+
+# Auto HiDPI (2026-12-11). Picks the scale from the screen width when the desktop starts:
+#   >= 2800 wide (Mac, Retina on: 3024)   -> 2
+#   >= 2000      (MagicPad: 2280)          -> 1.5 (GTK widgets stay 1x, text 1.5x)
+#   smaller      (Mac, Retina off: 1512)   -> 1
+# Chosen once per desktop: after reconnecting at a different resolution, log out once.
+# Force a value: put e.g. 1.5 in ~/.config/hidpi-scale. Last choice: ~/.cache/hidpi-scale.log
+# Before this, 2x was fixed in ~/.config/lxqt/session.conf (backup: session.conf.bak-20261211).
+hidpi_w=$(xdpyinfo 2>/dev/null | awk '/dimensions:/ { split($2, a, "x"); print a[1]; exit }')
+hidpi_s=$(head -n 1 "$HOME/.config/hidpi-scale" 2>/dev/null)
+case "$hidpi_s" in ''|.*|*[!0-9.]*|*.*.*) hidpi_s= ;; esac    # ignore a non-number
+if [ -n "$hidpi_s" ]; then :
+elif [ -z "$hidpi_w" ]; then hidpi_s=2
+elif [ "$hidpi_w" -ge 2800 ]; then hidpi_s=2
+elif [ "$hidpi_w" -ge 2000 ]; then hidpi_s=1.5
+else hidpi_s=1
+fi
+hidpi_g=${hidpi_s%.*}                       # GTK widget scale must be a whole number
+case "$hidpi_g" in ''|0|*[!0-9]*) hidpi_g=1 ;; esac
+export QT_SCALE_FACTOR="$hidpi_s" QT_FONT_DPI=96 GDK_SCALE="$hidpi_g"
+export GDK_DPI_SCALE="$(awk -v g="$hidpi_g" 'BEGIN { print 1 / g }')"
+echo "Xft.dpi: $(awk -v s="$hidpi_s" 'BEGIN { printf "%d", 96 * s }')" | xrdb -merge
+mkdir -p "$HOME/.cache"
+echo "$(date '+%F %T') $DISPLAY width=${hidpi_w:-?} scale=$hidpi_s gtk=$hidpi_g" >> "$HOME/.cache/hidpi-scale.log"
+unset hidpi_w hidpi_s hidpi_g
+
+exec dbus-run-session -- startlxqt
