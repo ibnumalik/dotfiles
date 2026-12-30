@@ -18,8 +18,8 @@ Keep machine-specific values there:
 
 ## Templates
 
-- Commit template: `~/Scripts/.git-commit-template`
-- Mailmap: `~/Scripts/.mailmap`
+- Commit template: `~/scripts/.git-commit-template`
+- Mailmap: `~/scripts/.mailmap`
 
 ## SSH config
 

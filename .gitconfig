@@ -38,10 +38,10 @@
     #templatedir = '~/.git-templates'
 
 [commit]
-    template = ~/Scripts/.git-commit-template
+    template = ~/scripts/.git-commit-template
 
 [mailmap]
-    file = ~/Scripts/.mailmap
+    file = ~/scripts/.mailmap
     changed = yellow
 
 [alias]

@@ -262,7 +262,7 @@ hermes-speedtest-prompt.md
 .config/termshark/
 .config/whosthere/
 .config/xplr/
-Scripts/pluralsight-humble-bundle.json
-Scripts/change-git-author.sh
-Scripts/setup-caddy-userdir.sh
-Scripts/setup.sh
+scripts/pluralsight-humble-bundle.json
+scripts/change-git-author.sh
+scripts/setup-caddy-userdir.sh
+scripts/setup.sh
