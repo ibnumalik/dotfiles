@@ -15,6 +15,7 @@ Consistent CLI multiplexer experience across macOS and Linux.
 
 - `arcticicestudio/nord-tmux`
 - `tmux-plugins/tmux-resurrect`
+- `tmux-plugins/tmux-continuum` (auto-saves every 15 min, auto-restores on server start)
 - `tmux-plugins/tmux-yank`
 - `tmux-plugins/tmux-prefix-highlight`
 - `tmux-plugins/tmux-battery`
@@ -37,7 +38,16 @@ Default prefix is remapped from `Ctrl+b` to **`Ctrl+a`**.
 | New / last session | `prefix` `S` / `Ctrl+s` |
 | Reload config | `prefix` `r` |
 | Edit config in split | `prefix` `M` |
+| Copy mode (vi keys) | `prefix` `[` then `v` (select), `r` (rectangle), `y` (yank) |
 
-## Clipboard (OSC 52)
+## Clipboard & Copy Mode
 
-Copy mode uses `~/.tmux/osc52-yank.sh` (and `osc52-yank-nl.sh` to strip newlines) with portable `base64 | tr -d '\n'`, so yanking works over SSH on both macOS and Linux.
+Copy mode uses vi keybindings (`mode-keys vi`). Clipboard yanking adapts automatically via `tmux-yank`:
+
+- **macOS (local)**: uses native `pbcopy`
+- **Linux desktop (local)**: uses `wl-copy` / `xsel` / `xclip`
+- **SSH session or headless Linux**: uses `~/.tmux/osc52-yank.sh` (OSC 52, works over SSH to iTerm2, Terminal.app, Kitty, etc.)
+
+## Local Overrides
+
+Machine- or work-specific tmux settings (such as extra `@resurrect-processes` or plugins) go in `~/.tmux.conf.local` (untracked by yadm, sourced automatically before TPM runs).

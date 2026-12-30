@@ -1,6 +1,7 @@
 # Secrets & machine-local overrides (never commit)
 .config/zsh/local.zsh
 .gitconfig.local
+.tmux.conf.local
 .git-credentials
 .env
 .env.rc

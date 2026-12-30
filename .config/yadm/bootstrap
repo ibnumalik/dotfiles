@@ -6,7 +6,7 @@ echo "==> Running yadm alt (creating OS-specific symlinks)..."
 yadm alt
 
 echo "==> Enforcing chmod 600 on local secret files..."
-for f in "$HOME/.config/zsh/local.zsh" "$HOME/.gitconfig.local"; do
+for f in "$HOME/.config/zsh/local.zsh" "$HOME/.gitconfig.local" "$HOME/.tmux.conf.local"; do
   if [ -f "$f" ]; then
     chmod 600 "$f"
     echo "    chmod 600 $f"
