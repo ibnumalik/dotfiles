@@ -1,0 +1,7 @@
+# area: short imperative summary (50 chars max)
+#
+# Explain WHY this change was made (not just what).
+# Wrap body lines at 72 chars.
+#
+# Common areas: feat, fix, refactor, docs, chore, config
+# Lines starting with '#' are ignored.

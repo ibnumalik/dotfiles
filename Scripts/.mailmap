@@ -1,0 +1,7 @@
+# Git mailmap — map old/alternate author names and emails to one canonical identity.
+# Format:
+#   Canonical Name <canonical@example.com> Old Name <old@example.com>
+#   Canonical Name <canonical@example.com> <old@example.com>
+#
+# Example:
+#   Your Name <you@example.com> Your Old Name <old-work@example.com>
